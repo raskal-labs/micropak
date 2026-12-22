@@ -1,22 +1,34 @@
 # Micro-Pak
 
-A tiny retro FIGlet font for terminals, containers and anyone who's ever forgotten which machine they're on.
+A three-row unicase FIGlet font for terminals and TUIs.
 
 ![Micro-Pak rendered using the original six-row pixel grid](assets/micropak-specimen.svg)
 
 **[Download v1.1.1](https://github.com/raskal-labs/micropak/releases/tag/v1.1.1)** · **[Interactive specimen](https://raskal-labs.github.io/micropak/)**
 
-## Why Micro-Pak?
+## Background
 
-It was the early days of AI coding agents, before the GUIs took over. I was learning Linux, building my homelab and falling for the retro, pixel-heavy aesthetic of their terminal interfaces.
+I started making FIGlet logos for my nodes and containers while learning Linux and building my homelab. Separately, around the same time, I was drawn to the retro pixel-art aesthetic of early AI coding agents' terminal interfaces.
 
-I made FIGlet logos for my nodes and containers using ANSI Compact. Great for the first SSH login, not so great every time I entered a container. I stopped displaying them after login, then promptly started losing track of where I was and running commands in the wrong container.
+ANSI Compact worked well for the initial SSH login, but took up too much space when moving between containers. Limiting the banners to login meant I kept losing track of which container I was in.
 
-What I needed was a tiny visual signpost: something that said *you've crossed a boundary* without taking over the terminal. AI wasn't much help with the visual side of things back then, so I started copying and pasting block characters into a notes app, building letters by hand. A couple of refinements later, with some AI help, Micro-Pak was born.
+I wanted a much smaller visual indicator of a container boundary that kept the pixel-art style. AI wasn't quite up to the visual task at the time, so I assembled the letters by copying and pasting block characters in a notes app, then refined them with AI assistance.
 
 ![Two terminal banners demonstrating Micro-Pak as a visual signpost when changing environments](docs/assets/terminal-boundary.svg)
 
-## A tiny grid with big personality
+## Terminal examples
+
+| Node login | Container boundary |
+| --- | --- |
+| ![Mint node login](docs/assets/tui-gamecube.svg) | ![Violet container banner](docs/assets/tui-workshop.svg) |
+| **Coding agent** | **Status dashboard** |
+| ![Blue and pink coding TUI](docs/assets/tui-agent.svg) | ![Amber and green status screen](docs/assets/tui-monitor.svg) |
+
+These are illustrative terminal setups, not screenshots of running applications. Every banner uses the original Micro-Pak glyphs.
+
+[Try the colour editor](https://raskal-labs.github.io/micropak/): paint the whole banner, individual words or characters. Copy or download plain UTF-8, truecolour ANSI, or a shell-ready printf command.
+
+## Glyph design
 
 - **Three terminal rows, five-pixel letters.** Half-block characters make the most of a very small canvas.
 - **Mostly three pixels wide.** J, N and Q take four; M and W take five. They get breathing room when they need it.
@@ -24,11 +36,11 @@ What I needed was a tiny visual signpost: something that said *you've crossed a 
 
 ![How Micro-Pak fits a five-pixel letter into three terminal rows](docs/assets/design-grid.svg)
 
-Take a closer look at the families: B and D have clipped corners, P has a squared bowl, R has a diagonal leg, and Q has a tail. The little differences are what give the alphabet its personality — and help the letters stay distinct.
+Within related glyph families, B and D have clipped corners, P has a squared bowl, R has a diagonal leg, and Q has a tail. These differences keep related glyphs distinct.
 
 ![Micro-Pak's eight glyph families, rendered from the released font](docs/assets/glyph-families.svg)
 
-*Consistency without uniformity. Five pixels, a surprising amount of personality.*
+
 
 ## Features
 
@@ -60,6 +72,25 @@ figlet -f ~/.local/share/figlet/micropak.flf "$(hostname -s)"
 
 On Debian and Ubuntu use `sudo apt install figlet`; on Fedora use `sudo dnf install figlet`; on macOS use `brew install figlet`.
 
+## Banner installation
+
+| Location | Use |
+| --- | --- |
+| `/etc/motd` | System-wide post-login message; typically read by SSH/PAM. |
+| `~/.bashrc` / `~/.zshrc` | Display each time an interactive shell starts, including container shells. |
+| `/etc/profile.d/micropak.sh` | Shared login-shell script on systems that source this directory. |
+| `/etc/issue` / `/etc/issue.net` | Pre-login console / configured SSH banner. Prefer plain text. |
+
+For a personal banner exported as ANSI:
+
+```sh
+mkdir -p ~/.local/share/micropak
+mv ~/Downloads/micropak.ans ~/.local/share/micropak/banner.ans
+cat ~/.local/share/micropak/banner.ans
+```
+
+Add the last line to your interactive shell startup file to display it automatically. ANSI exports use real ESC bytes and 24-bit RGB; use a UTF-8, truecolour-capable terminal for the intended result. Keep existing startup scripts and MOTD contents intact.
+
 ## Release integrity
 
 `micropak.flf` is the preserved v1.1.1 source from September 19, 2026. The embedded FIGfont comment retains its original “Version 1.1” label; the release identifier follows the saved source filename.
@@ -69,3 +100,4 @@ Verify the file with `sha256sum -c SHA256SUMS` from its directory on Linux, or `
 ## Author
 
 Copyright © 2026 raskal · raskal-labs.
+
