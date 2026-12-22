@@ -1,44 +1,40 @@
 # Micro-Pak
 
-A compact, three-row unicase FIGlet font by **raskal**. Designed for terminal titles, status displays and compact text interfaces using Unicode half-block characters.
+A tiny retro FIGlet font for terminals, containers and anyone who's ever forgotten which machine they're on.
 
 ![Micro-Pak rendered using the original six-row pixel grid](assets/micropak-specimen.svg)
 
 **[Download v1.1.1](https://github.com/raskal-labs/micropak/releases/tag/v1.1.1)** · **[Interactive specimen](https://raskal-labs.github.io/micropak/)**
 
-## Features
+## Why Micro-Pak?
 
-- Three terminal rows tall; block and half-block glyphs.
-- Printable ASCII input; lowercase letters intentionally use their uppercase glyphs.
-- Legacy German FIGlet slots are zero-width placeholders; other extended characters are not supported.
-- Requires a UTF-8 terminal and a monospace font with block-drawing glyphs.
+It was the early days of AI coding agents, before the GUIs took over. I was learning Linux, building my homelab and falling for the retro, pixel-heavy aesthetic of their terminal interfaces.
 
-## Design study: a grammar of constraints
+I made FIGlet logos for my nodes and containers using ANSI Compact. Great for the first SSH login, not so great every time I entered a container. I stopped displaying them after login, then promptly started losing track of where I was and running commands in the wrong container.
 
-Three terminal rows give Micro-Pak six logical pixel positions vertically, using the upper and lower halves of Unicode block characters. Every uppercase letter uses the lower five positions: the first half-row is clear, establishing a constant five-pixel cap height. Most letters fit three visible columns, followed by a spacing column. J, N and Q use four visible columns; M and W use five. Lowercase maps to the same glyphs.
+What I needed was a tiny visual signpost: something that said *you've crossed a boundary* without taking over the terminal. AI wasn't much help with the visual side of things back then, so I started copying and pasting block characters into a notes app, building letters by hand. A couple of refinements later, with some AI help, Micro-Pak was born.
 
-![Diagram of Micro-Pak's three terminal rows, five-pixel letter height and variable glyph widths](docs/assets/design-grid.svg)
+![Two terminal banners demonstrating Micro-Pak as a visual signpost when changing environments](docs/assets/terminal-boundary.svg)
 
-Within that footprint, repeated construction choices make a family of letterforms rather than a collection of isolated shapes. Strokes are generally one logical pixel thick; corners, apertures, counters, junctions and changes of direction do the distinguishing work.
+## A tiny grid with big personality
+
+- **Three terminal rows, five-pixel letters.** Half-block characters make the most of a very small canvas.
+- **Mostly three pixels wide.** J, N and Q take four; M and W take five. They get breathing room when they need it.
+- **Unicase.** Lowercase uses the same glyphs as uppercase.
+
+![How Micro-Pak fits a five-pixel letter into three terminal rows](docs/assets/design-grid.svg)
+
+Take a closer look at the families: B and D have clipped corners, P has a squared bowl, R has a diagonal leg, and Q has a tail. The little differences are what give the alphabet its personality — and help the letters stay distinct.
 
 ![Micro-Pak's eight glyph families, rendered from the released font](docs/assets/glyph-families.svg)
 
-### Consistency without uniformity
+*Consistency without uniformity. Five pixels, a surprising amount of personality.*
 
-| Related forms | What the released design demonstrates |
-| --- | --- |
-| **B D P R** | Bowl and stem relationships. B and D use clipped right corners; P has a squared cap, and R combines the clipped cap with a diagonal leg. |
-| **C G O Q U** | Open and closed forms share compact contours; gaps and tails distinguish them. |
-| **E F L T** | Horizontal strokes and terminals carry identity with very little material. |
-| **A H K R** | Different junctions and negative spaces separate letters with related vertical frameworks. |
-| **M N V W X Y** | Extra width in M, N and W accommodates diagonal structure instead of squeezing every letter into three columns. |
-| **I J T 1** | Caps, feet and stem placement give the narrow central-stem forms different identities. |
-| **S 2 3 5 Z** | Directional changes are expressed through compact horizontal and diagonal structures. |
-| **0 6 8 9** | Similar bowl forms use distinct openings and counters; zero's wider outline separates it from O. |
+## Features
 
-The trade-off is deliberate in effect: strict uniformity would make related shapes harder to distinguish, while too many exceptions would weaken the typeface's cohesion. In a five-pixel letter, even a small contour decision can communicate curvature, a junction or a terminal.
-
-This is a visual reading of the existing v1.1.1 glyphs, not a claim of measured legibility or a reconstruction of undocumented original design intentions. The illustrations retain the original released forms.
+- Printable ASCII; lowercase maps to uppercase.
+- UTF-8 terminal and a monospace font with Unicode block characters required.
+- Legacy German FIGlet slots are blank; extended characters are not supported.
 
 ## Quick start
 
@@ -54,6 +50,12 @@ To install for your own user without root access:
 mkdir -p ~/.local/share/figlet
 curl -fL https://github.com/raskal-labs/micropak/releases/download/v1.1.1/micropak.flf -o ~/.local/share/figlet/micropak.flf
 figlet -f ~/.local/share/figlet/micropak.flf "hello"
+```
+
+For a compact hostname banner at the start of a shell session:
+
+```sh
+figlet -f ~/.local/share/figlet/micropak.flf "$(hostname -s)"
 ```
 
 On Debian and Ubuntu use `sudo apt install figlet`; on Fedora use `sudo dnf install figlet`; on macOS use `brew install figlet`.
