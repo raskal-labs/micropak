@@ -26,7 +26,7 @@ I wanted a much smaller visual indicator of a container boundary that kept the p
 
 These are illustrative terminal setups, not screenshots of running applications. Every banner uses the original Micro-Pak glyphs.
 
-[Try the colour editor](https://raskal-labs.github.io/micropak/): paint the whole banner, individual words or characters. Copy or download plain UTF-8, truecolour ANSI, or a shell-ready printf command.
+[Try the colour editor](https://raskal-labs.github.io/micropak/): choose a colour and paint the whole banner, individual words or letters directly in the preview. Copy or download plain UTF-8, truecolour ANSI, or a shell-ready printf command.
 
 ## Glyph design
 
