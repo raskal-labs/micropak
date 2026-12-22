@@ -2,11 +2,7 @@
 
 A compact, three-row unicase FIGlet font by **raskal**. Designed for terminal titles, status displays and compact text interfaces using Unicode half-block characters.
 
-```text
-▄   ▄ ▄▄▄ ▄▄▄ ▄▄  ▄▄▄     ▄▄▄ ▄▄▄ ▄ ▄ 
-█▀▄▀█  █  █   █▄▀ █ █ ▀▀▀ █▄█ █▄█ █▄▀ 
-█   █ ▄█▄ █▄▄ █ █ █▄█     █   █ █ █ █ 
-```
+![Micro-Pak rendered using the original six-row pixel grid](assets/micropak-specimen.svg)
 
 **[Download v1.1.1](https://github.com/raskal-labs/micropak/releases/tag/v1.1.1)** · **[Interactive specimen](https://raskal-labs.github.io/micropak/)**
 
