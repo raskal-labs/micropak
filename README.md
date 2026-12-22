@@ -8,7 +8,7 @@ A three-row unicase FIGlet font for terminals and TUIs.
 
 ## Background
 
-I started making FIGlet logos for my nodes and containers while learning Linux and building my homelab. Separately, around the same time, I was drawn to the retro pixel-art aesthetic of early AI coding agents' terminal interfaces.
+I've been into pixel art since growing up with the Game Boy and Sega Mega Drive. When I started learning Linux and building my homelab, I made FIGlet logos for my nodes and containers. Around the same time, I also became drawn to the TUI aesthetic of early AI coding agents, before their graphical interfaces took over.
 
 ANSI Compact worked well for the initial SSH login, but took up too much space when moving between containers. Limiting the banners to login meant I kept losing track of which container I was in.
 
@@ -20,7 +20,7 @@ I wanted a much smaller visual indicator of a container boundary that kept the p
 
 | Node login | Container boundary |
 | --- | --- |
-| ![Mint node login](docs/assets/tui-gamecube.svg) | ![Violet container banner](docs/assets/tui-workshop.svg) |
+| ![Coral node login](docs/assets/tui-node.svg) | ![Violet container banner](docs/assets/tui-container.svg) |
 | **Coding agent** | **Status dashboard** |
 | ![Blue and pink coding TUI](docs/assets/tui-agent.svg) | ![Amber and green status screen](docs/assets/tui-monitor.svg) |
 
